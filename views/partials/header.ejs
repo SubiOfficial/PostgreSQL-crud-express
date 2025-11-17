@@ -1,0 +1,59 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Tenants</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; background:#f7f8fa; color:#222; }
+    .container { max-width:900px; margin:0 auto; background:white; padding:18px; border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,0.06); }
+    header { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; }
+    a.button { display:inline-block; padding:8px 12px; border-radius:6px; text-decoration:none;background:#720e9e; font-size: .9rem;  color: white;}
+    a.button1 { display:inline-block; padding:8px 12px; border-radius:6px; text-decoration:none; background:rgb(255, 94, 0);  font-size: .9rem; color: white; }
+    a.button1:hover{
+      background: orangered;
+    }
+    table { width:100%; border-collapse:collapse; margin-top:12px; }
+    th, td { padding:10px; border-bottom:1px solid #eee; text-align:left; }
+    .muted { color:#666; font-size:0.9rem; }
+    form.inline { display:inline; }
+    .topbar { display:flex; gap:8px; align-items:center; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h2>Tenants</h2>
+      <div class="topbar">
+        <% if (user) { %>
+          <span class="muted">Signed in as <strong><%= user.name %></strong></span>
+        <% } %>
+        <a class="button1" href="/tenants">List</a>
+        <a class="button" href="/tenants/new">New Tenant</a>
+      </div>
+    </header>
+</div>
+<script>
+function deleteTenant(id) {
+  Swal.fire({
+    title: 'Are you sure?',
+    text: "This action cannot be undone!",
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: '#d33',
+    cancelButtonColor: '#3085d6',
+    confirmButtonText: 'Yes, delete it!'
+  }).then((result) => {
+    if (result.isConfirmed) {
+      const form = document.createElement('form');
+      form.method = 'POST';
+      form.action = '/tenants/' + id + '/delete';
+      document.body.appendChild(form);
+      form.submit();
+    }
+  })
+}
+</script>
+
+</body>
+</html>

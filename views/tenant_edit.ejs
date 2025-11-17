@@ -1,0 +1,110 @@
+<%- include('partials/header') %>
+
+<html>
+  <head>
+    <title>
+      Tenant Edit 
+    </title>
+    <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #f4f5f7;
+      margin: 0;
+      padding: 0;
+    }
+
+    h2 {
+      text-align: center;
+      margin-top: 30px;
+      font-weight: 600;
+    }
+
+    form {
+      max-width: 280px;
+      background: white;
+      padding: 25px 30px;
+      margin: 20px auto;
+      border-radius: 10px;
+      box-shadow: 0px 2px 10px rgba(0,0,0,0.1);
+    }
+
+    form div {
+      margin-bottom: 15px;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    input {
+      width: 90%;
+      padding: 10px 15px;
+      outline: none;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      margin-top: 4px;
+      font-size: 14px;
+    }
+
+    .btn {
+      padding: 10px 15px;
+      background-color: #db4380;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      width: 40%;
+      font-size: 14px;
+      cursor: pointer;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .btn:hover {
+      background-color:#e6186a;
+    }
+  </style>
+  </head>
+  <body>
+    
+    <h2>Edit Tenant</h2>
+
+<form method="POST" action="/tenants/<%= tenant.id %>/edit">
+
+  <div>
+    <label>Name</label><br/>
+    <input name="name" value="<%= tenant.name %>" required />
+  </div>
+
+  <div>
+    <label>Unit</label><br/>
+    <input name="unit" value="<%= tenant.unit %>" required />
+  </div>
+
+  <div>
+    <label>Contact Person</label><br/>
+    <input name="contactPerson" value="<%= tenant.contactPerson %>" />
+  </div>
+
+  <div>
+    <label>Phone</label><br/>
+    <input name="phone" value="<%= tenant.phone %>" />
+  </div>
+
+  <div>
+    <label>Address</label><br/>
+    <input name="address" value="<%= tenant.address %>" />
+  </div>
+
+  <div>
+    <label>Rent Amount</label><br/>
+    <input name="rentAmount" type="number" value="<%= tenant.rentAmount %>" />
+  </div>
+
+  <button class="btn" type="submit" style="margin-top:10px;">Update</button>
+
+</form>
+  </body>
+</html>
+
+<%- include('partials/footer') %>

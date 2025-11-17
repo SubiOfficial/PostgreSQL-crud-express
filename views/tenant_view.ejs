@@ -1,0 +1,57 @@
+<%- include('partials/header') %>
+<html>
+    <head>
+        <title>View Details</title>
+        <style>
+            .containers{
+                box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px;
+                margin-top: 90px;
+                max-width: 350px;
+                background-color:white;
+                margin: 150px auto;
+                padding: 23px;
+                border-radius: 10px;
+            }
+            h2{
+                text-align: center;
+               
+            }
+            .btn {
+                text-align: center;
+                padding: 10px 15px;
+                background-color: #DC143C;
+                color: white;
+                border: none;
+                border-radius: 6px;
+                width: 30%;
+                font-size: 14px;
+                cursor: pointer;
+                display: block;
+                margin: 0 auto;
+                text-decoration: none;
+            }
+            a:hover{
+                background-color: red;
+            }
+            p{ 
+                margin-bottom: 23px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="containers">
+    <h2>Tenant Details</h2>
+
+<p><strong>Name:</strong> <%= tenant.name %></p>
+<p><strong>Unit:</strong> <%= tenant.unit %></p>
+<p><strong>Contact Person:</strong> <%= tenant.contactPerson %></p>
+<p><strong>Phone:</strong> <%= tenant.phone %></p>
+<p><strong>Address:</strong> <%= tenant.address %></p>
+<p><strong>Rent:</strong> ₹<%= tenant.rentAmount %></p>
+
+<a class="btn" href="/tenants/<%= tenant.id %>/edit">Edit</a>
+</div>
+    </body>
+</html>
+
+<%- include('partials/footer') %>
